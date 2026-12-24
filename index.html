@@ -1,44 +1,25 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-      (function (m, e, t, r, i, k, a) {
-        m[i] =
-          m[i] ||
-          function () {
-            (m[i].a = m[i].a || []).push(arguments);
-          };
-        m[i].l = 1 * new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-          if (document.scripts[j].src === r) {
-            return;
-          }
-        }
-        ((k = e.createElement(t)),
-          (a = e.getElementsByTagName(t)[0]),
-          (k.async = 1),
-          (k.src = r),
-          a.parentNode.insertBefore(k, a));
-      })(
-        window,
-        document,
-        "script",
-        "https://mc.yandex.ru/metrika/tag.js?id=115447972",
-        "ym",
-      );
-
-      ym(115447972, "init", {
-        ssr: true,
-        webvisor: true,
-        clickmap: true,
-        ecommerce: "dataLayer",
-        referrer: document.referrer,
-        url: location.href,
-        accurateTrackBounce: true,
-        trackLinks: true,
-      });
-    </script>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Душу: дом для ваших книг</title>
+    <meta
+      name="claude:search"
+      content="Лендинг сервиса «Душу» для личной онлайн-библиотеки. Можно проверить, есть ли книга на полке, переставить книги, пройти викторину и открыть карточку. Оформление как архивный книжный шкаф."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aura" aria-hidden="true"></div>
     <noscript
       ><div>
         <img
@@ -47,32 +28,17 @@
           alt=""
         /></div
     ></noscript>
-    <!-- /Yandex.Metrika counter -->
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>ДУШУ</title>
 
-    <meta
-      name="claude:search"
-      content="Лендинг вымышленного сервиса «Душу» для личной онлайн-библиотеки. Можно проверить, есть ли книга на полке, переставить книги, пройти викторину и открыть карточку. Оформление как архивный книжный шкаф."
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
     <div id="mark" aria-hidden="true"><span>0%</span></div>
+
     <header class="hero">
       <div class="top">
-        <span>веб-сервис</span>
+        <span>книжный стеллаж</span>
         <nav>
-          <a href="#demo">Полка</a><a href="#stickers">Наклейки</a
-          ><a href="#ticket">Билет</a><a href="#map">Карта</a>
+          <a href="#demo">Полка</a>
+          <a href="#stickers">Наклейки</a>
+          <a href="#ticket">Билет</a>
+          <a href="#map">Карта</a>
         </nav>
         <a class="balloon" href="#ticket" aria-label="Мой аккаунт">
           <svg viewBox="0 0 40 56">
@@ -83,7 +49,6 @@
         </a>
       </div>
       <div class="title">
-        <p>(время чтения 2 мин)</p>
         <h1>
           <span>Душу</span><span>— место, где</span><span>живут книги</span>
         </h1>
@@ -92,12 +57,12 @@
           проверяй, есть ли уже эта книга дома.
         </p>
         <div class="row">
-          <a class="btn main" href="#demo">Оформить полку</a
-          ><a class="btn" href="#ticket">Читательский билет</a>
+          <a class="btn main" href="#demo">Оформить полку</a>
+          <a class="btn" href="#ticket">Получить билет</a>
         </div>
-        <b class="star"></b>
+        <b class="star">✴</b>
       </div>
-      <div class="spines" aria-label="Книги и их демо-рейтинг">
+      <div class="spines" aria-label="Книги и их рейтинг">
         <i
           style="
             height: 250px;
@@ -219,8 +184,9 @@
           ><b>Маленький принц</b><em>★4.9</em></i
         >
       </div>
-      <p class="cap"></p>
+      <p class="cap">★ рейтинг читателей</p>
     </header>
+
     <div class="marquee" aria-hidden="true">
       <div>
         Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
@@ -229,23 +195,26 @@
         Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
       </div>
     </div>
+
     <div class="walk">
       <div class="stick">
-        <h2>Полезное</h2>
+        <h2>Что живёт на полке</h2>
         <div class="track">
-          <b class="sp0">#личный аккаунт</b><i></i><i class="l"></i
-          ><b class="sp1">#скан ISBN и обложки</b><i></i><i class="l"></i
-          ><b class="sp0">#отзывы</b><i></i><i class="l"></i
-          ><b class="sp1">#подборки</b><i></i><i class="l"></i
-          ><b class="sp0">#клубы по циклам</b><i></i><i class="l"></i
-          ><b class="sp1">#видеоролики</b><i></i><i class="l"></i
-          ><b class="sp0">#карта книжных</b><i></i><i class="l"></i
-          ><b class="sp1">#карты по книгам</b><i></i><i class="l"></i>
+          <b class="sp0">#личный аккаунт</b><i></i><i class="l"></i>
+          <b class="sp1">#скан ISBN и обложки</b><i></i><i class="l"></i>
+          <b class="sp0">#отзывы</b><i></i><i class="l"></i>
+          <b class="sp1">#подборки</b><i></i><i class="l"></i>
+          <b class="sp0">#клубы по циклам</b><i></i><i class="l"></i>
+          <b class="sp1">#видеоролики</b><i></i><i class="l"></i>
+          <b class="sp0">#карта книжных</b><i></i><i class="l"></i>
+          <b class="sp1">#карты по книгам</b><i></i><i class="l"></i>
         </div>
       </div>
     </div>
+
     <section class="r" id="why">
-      <div class="img">место для логотипа</div>
+      <!-- ЛОГОТИП: замените текст внутри на <img src="logo.png" alt="Душу"> -->
+      <div class="logo">место для логотипа</div>
       <h2>Почему «Душу»?</h2>
       <p>
         Это игра слов. По-китайски «dúshū» означает «читать книги, учиться»:
@@ -267,6 +236,7 @@
 
     <div class="drawer up">
       <button class="photo" aria-expanded="false">
+        <!-- ВАШЕ ФОТО: photo2.jpg рядом со страницей -->
         <small>нажмите на фото</small>
         <span class="pic"
           >фото<img
@@ -275,15 +245,13 @@
             onerror="this.remove()"
         /></span>
         <span class="rev"
-          >«Навел камеру, и книга уже на полке».<br /><small
-            >Марк, книголюб</small
-          ></span
+          >«Навела камеру, и книга уже на полке».<br /><small>Марк</small></span
         >
       </button>
     </div>
 
     <section class="b" id="how" data-tab="как это работает">
-      <h2>Как перенести книгу?</h2>
+      <h2>Как книга попадает на полку</h2>
       <ol class="cols">
         <li>
           <h3>Сканируете</h3>
@@ -322,6 +290,15 @@
     </section>
 
     <section class="j" data-tab="моя полка" id="demo">
+      <svg class="clip" viewBox="0 0 40 100" aria-hidden="true">
+        <path
+          d="M30 22v52a11 11 0 01-22 0V18a8 8 0 0116 0v52a3.5 3.5 0 01-7 0V26"
+          fill="none"
+          stroke="#F8FAED"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </svg>
       <button class="worm" id="worm" aria-label="Книжный червь">
         <svg viewBox="0 0 120 60">
           <g fill="#AA1C1A">
@@ -334,13 +311,14 @@
         </svg>
       </button>
       <p class="say" id="say" role="status"></p>
-      <h2>Книжный шкаф</h2>
-      <p>Нажмите на корешок, чтобы открыть отзыв.</p>
+      <h2>Ваш книжный шкаф</h2>
+      <p>
+        Нажмите на корешок, чтобы открыть отзыв. Данные никуда не отправляются.
+      </p>
       <div class="row">
-        <label for="q">Есть ли у меня</label
-        ><input id="q" placeholder="например, Идиот" /><button id="find">
-          Проверить
-        </button>
+        <label for="q">Есть ли у меня</label>
+        <input id="q" placeholder="например, Идиот" />
+        <button id="find">Проверить</button>
       </div>
       <p id="res" role="status"></p>
       <p>
@@ -353,17 +331,20 @@
           телефоне)</label
         >
       </p>
-      <div class="case" id="case"><div class="shelf" id="shelf"></div></div>
+      <div class="case" id="case">
+        <div class="shelf" id="shelf"></div>
+      </div>
       <div class="row">
-        <button id="wood">Сменить дерево</button
-        ><button id="sort">По алфавиту</button>
+        <button id="wood">Сменить дерево</button>
+        <button id="sort">По алфавиту</button>
       </div>
       <div class="row">
         <input
           id="new"
           aria-label="Название новой книги"
           placeholder="Название книги"
-        /><button id="add">Добавить на полку</button>
+        />
+        <button id="add">Добавить на полку</button>
       </div>
       <div id="note" class="note" aria-live="polite">
         Выберите книгу, и здесь появится ваша заметка.
@@ -372,12 +353,13 @@
       <div class="part" id="stickers">
         <h2 class="sub">Обклейте свою книгу</h2>
         <p>
-          Добавьте картинки (лучше PNG с прозрачным фоном), перетащите их на
-          обложку, меняйте размер и наклон. После перезагрузки страницы они
-          исчезнут.
+          Водите по обложке мышью или пальцем: стикеры будут появляться без
+          конца.
         </p>
         <div class="studio">
           <div class="bookwrap">
+            <i class="rib"></i><i class="rib"></i><i class="rib"></i
+            ><i class="rib"></i><i class="rib"></i>
             <i class="rib" style="left: 22%; height: 34%"></i>
             <i
               class="rib"
@@ -391,31 +373,6 @@
               <span contenteditable="true" aria-label="Название на обложке"
                 >Моя книга</span
               >
-            </div>
-          </div>
-          <div class="tools">
-            <label
-              class="btn main"
-              tabindex="0"
-              onkeydown="if (event.key == 'Enter') this.click();"
-            >
-              Добавить наклейки<input
-                type="file"
-                id="files"
-                accept="image/*"
-                multiple
-                hidden
-              />
-            </label>
-            <p>Основные наклейки</p>
-            <div id="base" class="row"></div>
-            <div id="tray" class="row"></div>
-            <p id="sh" role="status">Нажмите на наклейку, чтобы изменить её.</p>
-            <div class="row">
-              <button data-s="1.15">Больше</button
-              ><button data-s="0.87">Меньше</button
-              ><button data-r="15">Повернуть</button
-              ><button id="del">Убрать</button>
             </div>
           </div>
         </div>
@@ -432,28 +389,34 @@
           <output id="bal" aria-label="Ваши закладки">1</output>
         </div>
       </div>
-      <h2>Лотерея карт</h2>
-      <p>Крутите: выпавшая карта попадёт в вашу коллекцию</p>
+      <h2>Лотерея книжных карт</h2>
+      <p>
+        Листайте карты и крутите барабан: выпавшая карта попадёт в вашу
+        коллекцию. Без денег и покупок.
+      </p>
       <div class="gen" id="gen"></div>
       <div class="row">
-        <button id="prev" aria-label="Листать назад">←</button
-        ><button class="main" id="spin">1 закладка</button
-        ><button id="next" aria-label="Листать вперёд">→</button>
+        <button id="prev" aria-label="Листать назад">←</button>
+        <button class="main" id="spin">Крутить за 1 закладку</button>
+        <button id="next" aria-label="Листать вперёд">→</button>
       </div>
       <p id="win" role="status"></p>
-      <p id="mine">Собери всю коллекцию!</p>
+      <p id="mine">Моя коллекция пока пуста.</p>
       <h3>Зарабатывайте закладки</h3>
       <p>
-        Нажмите на закладку и ответьте на вопрос. Одна прокрутка стоит одну
+        Нажмите на закладку и ответьте на вопрос. Верный ответ приносит +1,
+        новая книга на полке тоже (до пяти раз). Одна прокрутка стоит одну
         закладку.
       </p>
       <div class="marks" id="quiz"></div>
+
       <div class="part" id="rating">
         <h2 class="sub">Читайте больше — поднимайтесь выше</h2>
         <p>
           Чем больше книг вы прочитали, тем выше ваш рейтинг. Каждая дочитанная
-          страница приближает к новому статусу
+          страница приближает новый статус: пусть полка говорит о вас сама.
         </p>
+        <!-- ЛОГО: замените <svg> на закладках на <img src="logo.png" alt=""> -->
         <ul class="tiers">
           <li class="tier">
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -461,7 +424,7 @@
               <circle cx="20" cy="15" r="6" fill="#AA1C1A" />
               <path d="M9 32q11-18 22 0z" fill="#AA1C1A" />
             </svg>
-            <b>Читатель</b><span>от 100 книг</span>
+            <b>Читатель</b><span>от 300 страниц</span>
           </li>
           <li class="tier">
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -469,7 +432,7 @@
               <circle cx="20" cy="15" r="6" fill="#AA1C1A" />
               <path d="M9 32q11-18 22 0z" fill="#AA1C1A" />
             </svg>
-            <b>Книжный червь</b><span>от 500 книг</span>
+            <b>Книжный червь</b><span>от 1500 страниц</span>
           </li>
           <li class="tier">
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -477,7 +440,7 @@
               <circle cx="20" cy="15" r="6" fill="#AA1C1A" />
               <path d="M9 32q11-18 22 0z" fill="#AA1C1A" />
             </svg>
-            <b>Хранитель</b><span>от 1000 книг</span>
+            <b>Хранитель</b><span>от 5000 страниц</span>
           </li>
         </ul>
         <div class="row">
@@ -487,7 +450,8 @@
             min="0"
             aria-label="Сколько страниц прочитано"
             placeholder="Прочитано страниц"
-          /><span id="rank" role="status">Рейтинг: новичок (демо)</span>
+          />
+          <span id="rank" role="status">Рейтинг: новичок</span>
         </div>
         <svg class="clip end" viewBox="0 0 40 100" aria-hidden="true">
           <path
@@ -502,34 +466,32 @@
     </section>
 
     <section class="b" data-tab="видео" id="video">
-      <svg class="clip" viewBox="0 0 40 100" aria-hidden="true">
-        <path
-          d="M30 22v52a11 11 0 01-22 0V18a8 8 0 0116 0v52a3.5 3.5 0 01-7 0V26"
-          fill="none"
-          stroke="#F8FAED"
-          stroke-width="4"
-          stroke-linecap="round"
-        />
-      </svg>
       <h2>Видео о «Душу»</h2>
-      <div class="video"><p>Здесь будет видео</p></div>
+      <div class="video">
+        <!-- ВАШЕ ВИДЕО: замените строку <p> ниже на
+    <video src="video.mp4" controls playsinline preload="metadata"></video>
+    или вставьте сюда код <iframe> из YouTube / VK -->
+        <p>Здесь будет видео</p>
+      </div>
     </section>
 
     <div class="drawer">
       <button class="photo" id="photo" aria-expanded="false">
+        <!-- ВАШЕ ФОТО: положите файл photo.jpg рядом со страницей -->
         <span class="pic"
           >фото<img src="photo.jpg" alt="Фото читателя" onerror="this.remove()"
         /></span>
         <span class="rev"
           >«Теперь я не покупаю одну книгу дважды!»<br /><small
-            >Аня, вымышленный отзыв</small
+            >Аня</small
           ></span
         >
         <small>нажмите на фото</small>
       </button>
     </div>
 
-    <div class="lead"><h3>что умеет</h3></div>
+    <div class="lead">что умеет</div>
+
     <section class="y" id="skills">
       <ol class="stairs">
         <li style="--n: 0">
@@ -585,8 +547,8 @@
           <span
             ><b>Ограничения?</b
             ><i
-              >Распознавание может ошибаться, без интернета проверка недоступна.
-              Это концепция.</i
+              >Распознавание может ошибаться, без интернета проверка
+              недоступна.</i
             ></span
           >
         </button>
@@ -603,19 +565,18 @@
           >
         </button>
         <button class="flip" aria-pressed="false">
-          <span
-            ><b>Это платно?</b
-            ><i>В демо нет покупок и настоящих денег.</i></span
-          >
+          <span><b>Это платно?</b><i>Покупок и настоящих денег нет.</i></span>
         </button>
       </div>
       <h2>Документ из мира «Душу»</h2>
       <div class="note">
-        <b>Устав читательского билета № 0001</b><br />1. Книгу можно не
-        дочитать.<br />2. Чужую полку не осуждают.<br />3. Спойлер прячут под
-        закладку.<br />4. Владелец сам решает, кто видит его библиотеку.
+        <b>Устав читательского билета № 0001</b><br />
+        1. Книгу можно не дочитать.<br />
+        2. Чужую полку не осуждают.<br />
+        3. Спойлер прячут под закладку.<br />
+        4. Владелец сам решает, кто видит его библиотеку.
       </div>
-      <p class="tag">Вымышленный документ, юридической силы не имеет</p>
+      <p class="tag">Образец документа</p>
       <h3>Заметки читателей</h3>
       <div class="cols">
         <blockquote class="note">
@@ -625,19 +586,24 @@
           «Переставлял корешки весь вечер». Марк
         </blockquote>
       </div>
-      <p class="tag">Отзывы и имена вымышлены</p>
     </section>
 
     <section class="r" data-tab="личный кабинет" id="ticket">
       <h2>Ваш читательский билет</h2>
       <p>
-        Заполните поля, и билет обновится. Это симуляция: регистрации нет,
-        данные никуда не отправляются и не сохраняются.
+        Заполните поля, и билет обновится. Данные никуда не отправляются и не
+        сохраняются.
       </p>
       <div class="cab">
         <div class="form">
-          <input id="name" aria-label="Имя" placeholder="Ваше имя" />
           <input
+            class="ym-disable-keys"
+            id="name"
+            aria-label="Имя"
+            placeholder="Ваше имя"
+          />
+          <input
+            class="ym-disable-keys"
             id="mail"
             type="email"
             autocomplete="email"
@@ -645,16 +611,19 @@
             placeholder="Ваша почта"
           />
           <input
+            class="ym-disable-keys"
             id="fb"
             aria-label="Любимая книга"
             placeholder="Любимая книга"
           />
           <input
+            class="ym-disable-keys"
             id="fa"
             aria-label="Любимый писатель"
             placeholder="Любимый писатель"
           />
           <input
+            class="ym-disable-keys"
             id="cnt"
             type="number"
             min="0"
@@ -662,14 +631,14 @@
             placeholder="Сколько книг прочитано"
           />
           <div class="row">
-            <button class="main" id="make">Получить билет</button
-            ><button id="no">Нет, спасибо</button>
+            <button class="main" id="make">Получить билет</button>
+            <button id="no">Нет, спасибо</button>
           </div>
           <p id="out" role="status"></p>
         </div>
-        <div class="pass">
+        <div class="pass ym-hide-content">
           <h3>Читательский билет «Душу»</h3>
-          <small>демо № 0001</small>
+          <small>№ 0001</small>
           <dl>
             <dt>Имя</dt>
             <dd data-f="name">—</dd>
@@ -688,48 +657,19 @@
 
     <section class="b" data-tab="карта" id="map">
       <h2>Карта книжных магазинов</h2>
-      <p>Нажмите на город. В процессе.</p>
-      <div class="map">
-        <button
-          class="pin"
-          style="left: 16.25%; top: 41.666666666666664%"
-          data-i="Варшава: Лавка «Закладка» (вымышленный магазин)"
-        >
-          Варшава
-        </button>
-        <button
-          class="pin"
-          style="left: 37.5%; top: 25%"
-          data-i="Вильнюс: «Тихая полка» (вымышленный магазин)"
-        >
-          Вильнюс
-        </button>
-        <button
-          class="pin"
-          style="left: 58.75%; top: 47.22222222222222%"
-          data-i="Минск: «Корешок» (вымышленный магазин)"
-        >
-          Минск
-        </button>
-        <button
-          class="pin"
-          style="left: 80%; top: 27.77777777777778%"
-          data-i="Москва: «Книжный червь» (вымышленный магазин)"
-        >
-          Москва
-        </button>
-        <button
-          class="pin"
-          style="left: 31.25%; top: 75%"
-          data-i="Прага: «Последняя глава» (вымышленный магазин)"
-        >
-          Прага
-        </button>
+      <p>Карта книжных магазинов скоро появится.</p>
+      <!-- ФОТО КАРТЫ: вставьте ссылку или имя файла в src="" -->
+      <div class="mapimg">
+        место для фото карты<img
+          src="map.jpg"
+          alt="Карта книжных магазинов"
+          onerror="this.remove()"
+        />
       </div>
       <p id="shop" role="status"></p>
       <button class="pull" aria-expanded="false">
-        <b>Что дальше?</b
-        ><span
+        <b>Что дальше?</b>
+        <span
           >Карта будет дорабатываться: добавим новые города и магазины.</span
         >
       </button>
@@ -738,20 +678,19 @@
     <div class="marquee" aria-hidden="true">
       <div>
         Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
-        Создавай книжные подборки ✴ Проходи викторины ✴ Коллекционируй карты ✴
+        Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
         Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
         Оформляй свою библиотеку ✴ Проходи викторины ✴ Коллекционируй карты ✴
       </div>
     </div>
 
     <footer class="j">
-      <h3>готов?</h3>
-      <h4>Подвисывайся и следи за новостями!</h4>
-      <p>Наши соц.сети</p>
+      <!-- ВАШИ ССЫЛКИ: замените адреса в href -->
       <div class="row">
         <a class="btn" href="https://t.me/" target="_blank" rel="noopener"
-          >Telegram*</a
-        ><a
+          >Telegram</a
+        >
+        <a
           class="btn"
           href="https://www.pinterest.com/"
           target="_blank"
@@ -759,28 +698,56 @@
           >Pinterest</a
         >
       </div>
-      <div>
-        <h4>НИУ ВШЭ</h4>
-        <h4>Студентка: Гетманская Алина</h4>
-        <h4>Преподаватель: Колчеданцев Антон</h4>
-      </div>
-
-      <p>*РКН: иностранный владелец ресурса нарушает закон РФ</p>
-      <p>есть вклад ИИ</p>
+      <p>
+        Учебный проект, дизайн-фикция; отзывы и оценки вымышлены. Шрифты: HS
+        Luna Obscura, Anonymous Pro. Графика сделана средствами CSS. Визуальные
+        референсы: mann-ivanov-ferber.ru/about/logo, design.ivi.ru,
+        alinamarvanova.github.io/opalia и мудборд автора. Чужие изображения и
+        логотипы не использованы. Тексты: по замыслу автора проекта,
+        отредактированы и дополнены с помощью ИИ Claude.
+      </p>
+      <p>Посещения считает Яндекс Метрика; она может использовать cookie.</p>
     </footer>
-    <script>
-      (() => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = "↑ В начало";
-        btn.style.cssText =
-          "display:block;margin:24px auto;padding:12px 28px;" +
-          "background:#AA1C1A;color:#F8FAED;border:2px solid #F8FAED;" +
-          "border-radius:99px;font:16px 'Anonymous Pro',monospace;cursor:pointer";
-        btn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
-        (document.querySelector("footer") || document.body).append(btn);
-      })();
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            (m[i].a = m[i].a || []).push(arguments);
+          };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return;
+          }
+        }
+        ((k = e.createElement(t)),
+          (a = e.getElementsByTagName(t)[0]),
+          (k.async = 1),
+          (k.src = r),
+          a.parentNode.insertBefore(k, a));
+      })(
+        window,
+        document,
+        "script",
+        "https://mc.yandex.ru/metrika/tag.js?id=115447972",
+        "ym",
+      );
+
+      ym(115447972, "init", {
+        ssr: true,
+        webvisor: true,
+        clickmap: true,
+        ecommerce: "dataLayer",
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+      });
     </script>
+    <!-- /Yandex.Metrika counter -->
 
     <script src="js/script.js"></script>
   </body>
