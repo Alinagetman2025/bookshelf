@@ -20,20 +20,92 @@ const col = [
   "#7a4a9e",
   "#e2622f",
 ].map((c) => [c, /CFE7F3|F8FAED|e8a33d/.test(c) ? "#181715" : "#F8FAED"]);
+books.splice(-2, 2);
+const statue = `<div class="statue" aria-label="Статуэтка следит за курсором"><svg viewBox="0 0 120 180" fill="#d9cdb4"><path d="M10 180q5-55 50-58 45 3 50 58z"/><rect x="47" y="98" width="26" height="30"/><ellipse cx="60" cy="66" rx="34" ry="43"/><path d="M24 62q-6-52 36-48 44-4 37 50-8-28-20-30-22 14-53 28z" fill="#bfb096"/><g fill="#fff"><ellipse cx="47" cy="68" rx="9" ry="6"/><ellipse cx="74" cy="68" rx="9" ry="6"/></g><g fill="#181715"><circle class="eye" cx="47" cy="68" r="3.5"/><circle class="eye" cx="74" cy="68" r="3.5"/></g><path d="M60 72l-4 16h7M50 99q10 5 20 0" fill="none" stroke="#8d7f66" stroke-width="2"/></svg></div>`;
+// Расстановка: h = стопка, v = стоящие книги, строка = украшение
+const PLAN = [
+  [
+    ["h", 3],
+    ["h", 3],
+    ["h", 3],
+  ],
+  [["v", 6], statue, ["v", 4]],
+  [
+    ["h", 3],
+    ["h", 3],
+  ],
+  [
+    ["v", 3],
+    ["h", 4],
+  ],
+  [
+    ["h", 3],
+    ["v", 3],
+  ],
+];
+const tone = [
+  "#6e1f1b",
+  "#1f3a34",
+  "#1d2a4a",
+  "#d8c9a8",
+  "#8a5a1f",
+  "#4a1f3a",
+  "#23201d",
+  "#AA1C1A",
+  "#CFE7F3",
+];
 function draw() {
-  $("shelf").replaceChildren(
-    ...books.map((b, i) => {
-      const e = document.createElement("button");
-      e.className = "book";
-      e.textContent = b[0];
-      const c = col[i % 9];
-      e.style.background = c[0];
-      e.style.color = c[1];
-      e.onclick = () => ($("note").textContent = `«${b[0]}», ${b[1]}. ${b[2]}`);
-      return e;
-    }),
-  );
+  let n = 0;
+  const book = (i, flat) => {
+    const b = books[i],
+      e = document.createElement("button");
+    e.className = "book" + (flat ? " lay" : "");
+    e.dataset.i = i;
+    e.textContent = b[0];
+    e.style.background = tone[i % 9];
+    e.style.color = /d8c9a8|CFE7F3/.test(tone[i % 9]) ? "#181715" : "#F8FAED";
+    e.onclick = () => ($("note").textContent = `«${b[0]}», ${b[1]}. ${b[2]}`);
+    return e;
+  };
+  const rows = PLAN.map((plan) => {
+    const row = document.createElement("div");
+    row.className = "plank";
+    plan.forEach((p) => {
+      if (typeof p == "string") {
+        if (p[0] == "<") row.insertAdjacentHTML("beforeend", p);
+        else {
+          const d = document.createElement("span");
+          d.className = "decor";
+          d.textContent = p;
+          row.append(d);
+        }
+        return;
+      }
+      const g = document.createElement("div");
+      g.className = p[0] == "h" ? "pile" : "stand";
+      for (let k = 0; k < p[1] && n < books.length; k++)
+        g.append(book(n++, p[0] == "h"));
+      row.append(g);
+    });
+    return row;
+  });
+  if (n < books.length) {
+    const row = document.createElement("div");
+    row.className = "plank extra";
+    while (n < books.length) row.append(book(n++));
+    rows.push(row);
+  }
+  $("shelf").replaceChildren(...rows);
 }
+addEventListener("pointermove", (e) =>
+  document.querySelectorAll(".statue .eye").forEach((c) => {
+    const r = c.ownerSVGElement.getBoundingClientRect(),
+      dx = e.clientX - (r.left + r.width / 2),
+      dy = e.clientY - (r.top + r.height * 0.38),
+      d = Math.hypot(dx, dy) || 1;
+    c.style.translate = (dx / d) * 4.5 + "px " + (dy / d) * 2.5 + "px";
+  }),
+);
 draw();
 const sh = $("shelf");
 let drag = null,
@@ -45,7 +117,8 @@ function move_(from, to) {
   draw();
   sh.classList.add("still");
 }
-const idx = (el) => [...sh.children].indexOf(el);
+const idx = (el) =>
+  el.dataset && el.dataset.i !== undefined ? +el.dataset.i : -1;
 sh.onpointerdown = (e) => {
   const b = e.target.closest(".book");
   moved = false;
@@ -90,7 +163,7 @@ sh.onkeydown = (e) => {
   if (!d || i < 0 || j < 0 || j >= books.length) return;
   e.preventDefault();
   move_(i, j);
-  sh.children[j].focus();
+  sh.querySelector(`[data-i="${j}"]`).focus();
 };
 $("touch").onchange = (e) => sh.classList.toggle("touch", e.target.checked);
 $("find").onclick = () => {
@@ -133,7 +206,7 @@ $("make").onclick = () => {
     return;
   }
   fill();
-  $("out").textContent = "Билет готов (демо).";
+  $("out").textContent = "Билет готов.";
 };
 $("no").onclick = () => {
   fields.forEach((f) => ($(f).value = ""));
@@ -155,7 +228,6 @@ const io = new IntersectionObserver(
   { threshold: 0.15 },
 );
 document.querySelectorAll("section").forEach((e) => io.observe(e));
-
 (() => {
   const R = (a, b) => a + Math.random() * (b - a),
     P = [
@@ -235,6 +307,8 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
         }),
     ],
   ];
+  // ВАШИ КАРТИНКИ: во вторые кавычки впишите имя файла, например ["Дюна","card1.jpg"].
+  // Пока кавычки пустые, на карте остаётся временный рисунок. Формат карты 2:3.
   const CARDS = [
     ["Дюна", ""],
     ["Белые ночи", ""],
@@ -266,6 +340,7 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
       g.append(c);
       return c;
     });
+
   const show = (c) =>
     g.scrollTo({
       left: c.offsetLeft - g.offsetLeft - (g.clientWidth - c.offsetWidth) / 2,
@@ -315,112 +390,49 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
   };
 })();
 
+// Свои стикеры: положите sticker1.png … sticker6.png рядом со страницей. Без них работают нарисованные.
 (() => {
-  const STICKERS = [
-    "sticker1.png",
-    "sticker2.png",
-    "sticker3.png",
-    "sticker4.png",
-    "sticker5.png",
-    "sticker6.png",
-  ];
   const cover = $("cover"),
-    tray = $("tray");
-  let on = null,
-    d = false;
-  const pick = (i) => {
-    on?.classList.remove("on");
-    on = i;
-    i?.classList.add("on");
-  };
-  const turn = () => (on.style.transform = `rotate(${on.r}deg) scale(${on.k})`);
-  function place(src) {
-    const i = new Image();
-    i.src = src;
-    i.alt = "Наклейка";
-    i.tabIndex = 0;
-    i.draggable = false;
-    i.k = 1;
-    i.r = 0;
-    i.style.left = "50%";
-    i.style.top = "55%";
-    i.onfocus = () => pick(i);
-    i.onpointerdown = (e) => {
-      e.preventDefault();
-      pick(i);
-      d = true;
-      i.setPointerCapture(e.pointerId);
-    };
-    i.onpointermove = (e) => {
-      if (!d || on !== i) return;
-      const b = cover.getBoundingClientRect(),
-        c = (v) => Math.min(100, Math.max(0, v)) + "%";
-      i.style.left = c(((e.clientX - b.left) / b.width) * 100);
-      i.style.top = c(((e.clientY - b.top) / b.height) * 100);
-    };
-    i.onpointerup = i.onpointercancel = () => (d = false);
-    i.onkeydown = (e) => {
-      const m = {
-        ArrowLeft: ["left", -3],
-        ArrowRight: ["left", 3],
-        ArrowUp: ["top", -3],
-        ArrowDown: ["top", 3],
-      }[e.key];
-      if (m) {
-        e.preventDefault();
-        i.style[m[0]] = parseFloat(i.style[m[0]]) + m[1] + "%";
-      }
-    };
-    cover.append(i);
-    pick(i);
-  }
-  function add(src) {
-    const b = document.createElement("button"),
-      i = new Image();
-    i.src = src;
-    i.alt = "Наклеить";
-    b.append(i);
-    b.onclick = () => place(src);
-    tray.append(b);
-  }
-  STICKERS.forEach((src, n) => {
-    const b = document.createElement("button"),
-      i = new Image();
-    b.textContent = n + 1;
-    b.setAttribute("aria-label", "Место для наклейки " + (n + 1));
-    let url = "";
-    const set = (u) => {
-      url = u;
-      i.src = u;
-    };
-    i.alt = "Наклейка " + (n + 1);
-    i.onload = () => b.replaceChildren(i);
-    const f = document.createElement("input");
-    f.type = "file";
-    f.accept = "image/*";
-    f.onchange = () => f.files[0] && set(URL.createObjectURL(f.files[0]));
-    b.onclick = () => (i.complete && i.naturalWidth ? place(url) : f.click());
-    set(src);
-    $("base").append(b);
+    svg = (b) =>
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke="#181715" stroke-width="3" stroke-linejoin="round">${b}</svg>`,
+      );
+  const pics = [
+    '<path d="M50 5l12 30 33 3-25 22 8 33-28-18-28 18 8-33L5 38l33-3z" fill="#CFE7F3"/>',
+    '<path d="M50 88C-20 45 20-5 50 28 80-5 120 45 50 88z" fill="#F8FAED"/>',
+    '<path d="M28 5h44v90L50 74 28 95z" fill="#CFE7F3"/>',
+    '<path d="M5 22q25-12 45 4 20-16 45-4v60q-25-10-45 4-20-14-45-4zM50 26v60" fill="#F8FAED"/>',
+    '<circle cx="50" cy="50" r="44" fill="#181715" stroke="#F8FAED"/><circle cx="50" cy="38" r="13" fill="#F8FAED"/><path d="M26 76q24-40 48 0z" fill="#F8FAED"/>',
+    '<rect x="4" y="30" width="92" height="40" rx="20" fill="#F8FAED"/><text x="50" y="58" text-anchor="middle" font-family="monospace" font-size="24" fill="#AA1C1A" stroke="none">ДУШУ</text>',
+  ].map(svg);
+  pics.forEach((_, k) => {
+    const t = new Image();
+    t.onload = () => (pics[k] = t.src);
+    t.src = `sticker${k + 1}.png`;
   });
-  $("files").onchange = (e) => {
-    [...e.target.files].forEach((f) => add(URL.createObjectURL(f)));
-    e.target.value = "";
-    $("sh").textContent = "Нажмите на картинку, чтобы наклеить её на обложку.";
-  };
-  document.querySelectorAll("[data-s],[data-r]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (!on) return;
-        on.k *= +b.dataset.s || 1;
-        on.r += +b.dataset.r || 0;
-        turn();
-      }),
-  );
-  $("del").onclick = () => {
-    on?.remove();
-    on = null;
-  };
+  let n = 0,
+    lx = 0,
+    ly = 0;
+  function drop(e) {
+    const b = cover.getBoundingClientRect(),
+      i = new Image();
+    i.src = pics[n++ % pics.length];
+    i.alt = "";
+    i.draggable = false;
+    i.style.left = ((e.clientX - b.left) / b.width) * 100 + "%";
+    i.style.top = ((e.clientY - b.top) / b.height) * 100 + "%";
+    i.style.rotate = Math.random() * 50 - 25 + "deg";
+    cover.append(i);
+    lx = e.clientX;
+    ly = e.clientY;
+    const all = cover.querySelectorAll("img");
+    if (all.length > 60) all[0].remove();
+  }
+  cover.addEventListener("pointerdown", drop);
+  cover.addEventListener("pointermove", (e) => {
+    if (Math.hypot(e.clientX - lx, e.clientY - ly) > 55) drop(e);
+  });
 })();
 
 (() => {
@@ -474,7 +486,7 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
     c.className = "qc";
     c.tabIndex = 0;
     let done = false;
-    c.innerHTML = `<small>Вопрос ${n + 1} из 6</small><p>${q}</p><div class="row"></div><p role="status"></p>`;
+    c.innerHTML = `<small>Вопрос ${n + 1} из 6</small><p>${q}</p><div class="row"></div>`;
     const res = c.lastChild;
     const front = () =>
       [...$("quiz").children].forEach((x) =>
@@ -513,6 +525,7 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
     );
   $("worm").onclick = () =>
     ($("say").textContent = "В нашем сервисе ваши книги никто не съест)");
+  // много книг на бегущей полке
   const t = document.querySelector(".track"),
     names =
       "Идиот,Дюна,Эмма,Солярис,Лолита,Фауст,Обломов,Хоббит,Демиан,Чума,Замок,Степной волк,Бесы,Улисс,Мы,Нос,Ася,Игрок".split(
@@ -540,7 +553,6 @@ document.querySelectorAll("section").forEach((e) => io.observe(e));
     }
   });
 })();
-
 dispatchEvent(new Event("resize"));
 
 document
@@ -570,5 +582,25 @@ $("pages").oninput = (e) => {
         : n >= 300
           ? "читатель"
           : "новичок") +
-    " (демо)";
+    "";
 };
+
+(() => {
+  const f = document.querySelector("footer"),
+    d = document.createElement("div");
+  d.className = "vibe";
+  d.innerHTML =
+    "<button type=button>[ добавить вайб ]</button><button type=button>[ удалить вайб ]</button>";
+  f.before(d);
+  const cols = ["#AA1C1A", "#CFE7F3", "#F8FAED", "#181715"];
+  d.children[0].onclick = () => {
+    for (let i = 0; i < 6; i++) {
+      const e = document.createElement("i");
+      e.className = "vb";
+      e.style.cssText = `left:${Math.random() * 90}vw;top:${Math.random() * 80}vh;rotate:${Math.random() * 60 - 30}deg;background:${cols[i % 4]}`;
+      document.body.append(e);
+    }
+  };
+  d.children[1].onclick = () =>
+    document.querySelectorAll(".vb").forEach((e) => e.remove());
+})();
